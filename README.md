@@ -1,5 +1,5 @@
 # AXIOM-1
-### Verified adaptive integer inference · SystemVerilog to SKY130HD GDSII
+### SystemVerilog inference hardware · Formal guarantees · SKY130HD GDSII
 
 [![RTL and snapshot checks](https://github.com/Josemedinan/axiom-1-asic/actions/workflows/check.yml/badge.svg)](https://github.com/Josemedinan/axiom-1-asic/actions/workflows/check.yml)
 
@@ -7,17 +7,33 @@ AXIOM-1 is a fixed-model inference macro that certifies a reduced-precision deci
 
 **Status: macro prepared for integration under a declared contract. TAPEOUT_READY=NO.** Local physical checks pass; receiver-chip integration and fabrication acceptance remain pending. No fabricated device or clinical validity is claimed.
 
-![Actual final GDS layout](assets/gds.png)
+![AXIOM-1 actual GDS in KLayout](assets/klayout_full.png)
 
-*Native final-flow GDS rendering. Actual layout, not a silicon photograph.*
+*Native KLayout image export from the final GDSII, with a custom layer palette. Geometry is unchanged; this is not an illustration or a fabricated-silicon photograph.*
 
-## Physical implementation
+## Inside the layout — KLayout
 
-| Floorplan and exposed power grid | Final cell placement |
+| Placed standard cells and interconnect detail | Metal routing |
 |---|---|
-| ![Floorplan](assets/floorplan.svg) | ![Placement](assets/placement.svg) |
+| ![KLayout placed-cell detail](assets/klayout_detail.png) | ![KLayout metal routing](assets/klayout_routing.png) |
 
-The SVG views are explicitly derived from final DEF/LEF geometry, not GUI captures. Placement includes actual standard cells, fillers and taps. [Image provenance](results/image_provenance.json).
+![KLayout macro footprint and upper-metal power grid](assets/klayout_power_grid.png)
+
+*Macro footprint and upper-metal power grid, shown by selecting the actual GDS layers in KLayout. Views are native layout exports rather than reconstructed SVG diagrams. [Image provenance](results/image_provenance.json).*
+
+## The SystemVerilog
+
+The hardware is in **[rtl/axiom_shared16.sv](rtl/axiom_shared16.sv)**, with an **[independent-reference testbench](tests/tb.sv)**. Two arithmetic lanes share one accumulator between high-digit inference and exact low-digit completion. The RTL implements the certificate, fallback controller, ready/valid interface, reset and retained outputs.
+
+```systemverilog
+wire signed [12:0] p0 = digit0 * weight(index);
+wire signed [12:0] p1 = digit1 * weight(index1);
+wire signed [15:0] pair_sum = $signed(p0) + $signed(p1);
+wire signed [15:0] next_acc = acc +
+    (state == FAST ? pair_sum * 16'sd16 : pair_sum);
+```
+
+*Excerpt from the implemented datapath. The exact model and certificate conditions are documented below.*
 
 ## Results and limits
 

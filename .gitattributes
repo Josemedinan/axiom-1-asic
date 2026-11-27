@@ -1,0 +1,8 @@
+# Highlight actual HDL, not tool constraints or generated physical data.
+*.sv linguist-language=SystemVerilog
+*.sdc linguist-detectable=false
+*.lef linguist-detectable=false
+*.rb linguist-detectable=false
+assets/** linguist-generated=true
+results/** linguist-generated=true
+physical/** linguist-generated=true

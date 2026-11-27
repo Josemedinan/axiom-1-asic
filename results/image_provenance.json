@@ -1,6 +1,26 @@
 {
-  "gds_image": "Native LibreLane final GDS rendering; actual layout, not fabricated silicon",
-  "placement_and_floorplan": "Ruby SVG projections of actual final DEF cell locations and LEF PG geometry; no invented geometry",
-  "rendered_placement_instances": 12240,
-  "gds_sha256": "ab2a4ad03cb7fa4db63ffd4eeaf91793ed3d6a552de9cb0ec69233fa23105d55"
+  "renderer": "KLayout0.30.7 native LayoutView image export",
+  "source": "physical/axiom_shared16.gds",
+  "gds_sha256": "ab2a4ad03cb7fa4db63ffd4eeaf91793ed3d6a552de9cb0ec69233fa23105d55",
+  "geometry_modified": false,
+  "presentation": "Custom solid layer palette; labels/grid hidden; full/detail/metal/PG views",
+  "not_gui_screenshots": "Native KLayout canvas exports without window chrome",
+  "images": [
+    {
+      "path": "assets/klayout_detail.png",
+      "sha256": "603ace5a3be52473888c1a41ea49ece1caee32a170f71e1891d2dcb400489d2c"
+    },
+    {
+      "path": "assets/klayout_full.png",
+      "sha256": "f113591de8cbae4498f30c06e5ab8966f367bb4f7f1ba8406b0882c442b7f780"
+    },
+    {
+      "path": "assets/klayout_power_grid.png",
+      "sha256": "3b9725246121ef2fbc5468585fb5b0237142429b69fbb285e469e5d419f99cbf"
+    },
+    {
+      "path": "assets/klayout_routing.png",
+      "sha256": "376bfd4bfbf10e03dbc5f9db9f0674891618ddf9d62290d76d8ecb0e84a1a43e"
+    }
+  ]
 }

@@ -4,4 +4,3 @@ The GDS contains SKY130 standard-cell geometry from the public SKY130A/sky130_fd
 
 MIT-BIH data informed the research demonstration; raw records are not included. Attribution: MIT-BIH Arrhythmia Database, PhysioNet, version1.0.0, ODC Attribution License. The small demonstration is not clinical validation.
 
-This project is independent of PMUT-EDGE; no PMUT source or physical design is included.

@@ -1,0 +1,77 @@
+{
+  "run": "shared16_integration_075",
+  "checks": {
+    "magic__drc_error__count": 0,
+    "klayout__drc_error__count": 0,
+    "design__xor_difference__count": 0,
+    "design__lvs_error__count": 0,
+    "route__drc_errors": 0,
+    "antenna__violating__nets": 0,
+    "antenna__violating__pins": 0,
+    "design__max_slew_violation__count": 0,
+    "design__max_cap_violation__count": 0,
+    "design__max_fanout_violation__count": 0
+  },
+  "timing": [
+    {
+      "corner": "max_ff_n40C_1v95",
+      "setup_slack_ns": 38.58393180832354,
+      "hold_slack_ns": 0.11112350243399752
+    },
+    {
+      "corner": "max_ss_100C_1v60",
+      "setup_slack_ns": 35.142670213015165,
+      "hold_slack_ns": 0.8063722140478966
+    },
+    {
+      "corner": "max_tt_025C_1v80",
+      "setup_slack_ns": 38.00908140255367,
+      "hold_slack_ns": 0.2899892075216724
+    },
+    {
+      "corner": "min_ff_n40C_1v95",
+      "setup_slack_ns": 38.648875416208746,
+      "hold_slack_ns": 0.10817930191172638
+    },
+    {
+      "corner": "min_ss_100C_1v60",
+      "setup_slack_ns": 35.57233897019484,
+      "hold_slack_ns": 0.7994973798180767
+    },
+    {
+      "corner": "min_tt_025C_1v80",
+      "setup_slack_ns": 38.10346279681397,
+      "hold_slack_ns": 0.2871788998999578
+    },
+    {
+      "corner": "nom_ff_n40C_1v95",
+      "setup_slack_ns": 38.61565043694494,
+      "hold_slack_ns": 0.10959755635464477
+    },
+    {
+      "corner": "nom_ss_100C_1v60",
+      "setup_slack_ns": 35.37071891050703,
+      "hold_slack_ns": 0.8022712721235536
+    },
+    {
+      "corner": "nom_tt_025C_1v80",
+      "setup_slack_ns": 38.0554016848079,
+      "hold_slack_ns": 0.2885619047608474
+    }
+  ],
+  "clock_period_ns": 50,
+  "netlist_sha256": "ba5dea321c2e763bcc3e844004209af6b3e99d681f700ae5d6527c532ad4edb0",
+  "RTL_to_netlist_EQY": "PASS; integration gate is byte-identical to proved source physical netlist",
+  "transition_contract_ns": 0.75,
+  "strict_0_45_ns_profile": "FAIL: 8 slew violations retained in original shared_range16_2197 reports",
+  "cell_area_excluding_fill_decap_um2": 16853.7,
+  "die_area_um2": 57600,
+  "TAPEOUT_READY": false,
+  "not_closed": [
+    "Foundry/shuttle integration review and approved signoff decks",
+    "Valid package/PDN activity/current sources, IR drop and electromigration",
+    "Independent review of numerical proof composition; monolithic sequential numerical proof timed out",
+    "Application generalization; no clinical validation",
+    "Nangate45 slow-corner hold closure; no transferred energy measurement;16bit variants not transferred if selected"
+  ]
+}

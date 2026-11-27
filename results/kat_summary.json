@@ -1,0 +1,7 @@
+{
+  "status": "PASS_PG_GATE_SDF_KAT",
+  "cases": 31,
+  "output_backpressure_hold_cycles_per_case": 3,
+  "synchronous_reset_cancellation": "PASS",
+  "scope": "Functional tests, not ATPG; Icarus timing checks unsupported, STA verified separately"
+}

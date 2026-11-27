@@ -1,0 +1,9 @@
+name: RTL and snapshot checks
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y iverilog ruby
+      - run: make test check

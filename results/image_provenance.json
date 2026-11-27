@@ -1,0 +1,6 @@
+{
+  "gds_image": "Native LibreLane final GDS rendering; actual layout, not fabricated silicon",
+  "placement_and_floorplan": "Ruby SVG projections of actual final DEF cell locations and LEF PG geometry; no invented geometry",
+  "rendered_placement_instances": 12240,
+  "gds_sha256": "ab2a4ad03cb7fa4db63ffd4eeaf91793ed3d6a552de9cb0ec69233fa23105d55"
+}

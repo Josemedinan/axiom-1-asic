@@ -1,0 +1,32 @@
+{
+  "status": "MACRO_HANDOFF_READY_UNDER_DECLARED_CONTRACT",
+  "MACRO_HANDOFF_READY": true,
+  "TAPEOUT_READY": false,
+  "target": "Research macro for a future SKY130 receiver; no shuttle selected",
+  "checks": {
+    "unchanged_GDS_PNL_RTL_provenance": "PASS",
+    "DRC_Magic_KLayout_LVS_antenna_XOR": "PASS original geometry",
+    "extra_floating_metal_FEOL_BEOL_offgrid": "PASS zero markers",
+    "STA_nine_RC_PVT": "PASS under0.75ns,50ns period contract",
+    "numeric_sequential_correctness": "PASS compositional induction + PDR + nonvacuity/mutations, not monolithic",
+    "PG_connected_GLS_and_KAT": "PASS256public vectors plus31KAT cases, held outputs/reset",
+    "nine_macro_Liberty_read_link_and_host_hierarchical_STA": "PASS",
+    "LEF_and_power_terminal_integration": "PASS83terminals in placement-only fixture",
+    "static_IR_and_DC_current_screen": "PASS_CONDITIONALLY_FOR_TWO_DECLARED_TT_ACTIVITY_PROFILES"
+  },
+  "remaining_fabrication_gates": [
+    "Choose actual receiver/shuttle and its accepted PDK/decks/integration rules",
+    "Close full-chip routing, parasitics, clock/IO/PDN connectivity and setup/hold under actual environment",
+    "Apply full-chip density/metal-fill, antenna, DRC/LVS/ERC and obtain accepted waivers/review",
+    "Validate actual package/source impedance, thermal/current profiles, transient/RMS/peak IR/EM and lifetime requirements",
+    "Provide chip-level pads/ESD/seal, fabrication test access/coverage and package requirements as applicable"
+  ],
+  "research_followup_not_SKY130_fabrication_gates": [
+    "Additional independent physical conditions for16bit candidate",
+    "Nangate45 transfer and other architectures/baselines",
+    "Model/dataset generalization and any clinical validation",
+    "Specific prior-art/patent research; no novelty claim"
+  ],
+  "not_passed": "Experimental0.45ns transition profile still has8violations; preserved separately",
+  "external_review": "No foundry/shuttle approval, no external publication or fabrication order"
+}

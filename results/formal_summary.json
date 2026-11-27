@@ -1,0 +1,52 @@
+{
+  "status": "PASS_COMPOSITIONAL_NUMERICAL_INDUCTION",
+  "RTL_sha256": "aeb3b1b6b6a33d498284d559d49ecc3633e909199c5c6d7e321d180d6af4c89d",
+  "model_sha256": "f756a955eb15123f3f1ba9be44dcb76809e4f962090b830293f4b9d312b863a0",
+  "scope": "All8signed8 inputs, arbitrary synchronous input_valid/output_ready/fault, required reset; outputs equal independent fixed integer model, every certificate sound. Induction composition over10FSM/index cases plus proven protocol reachability. Not one monolithic solver run.",
+  "assumptions": [
+    "At least one sampled synchronous active-low reset before accepting results",
+    "Digital two-state semantics and compliant synchronous timing",
+    "PG voltage/clock constraints satisfied; no physical fault model"
+  ],
+  "inductive_step_cases": [
+    "idle",
+    "fast0",
+    "fast2",
+    "fast4",
+    "fast6",
+    "residual0",
+    "residual2",
+    "residual4",
+    "residual6",
+    "hold"
+  ],
+  "all_hypotheses_feasible": true,
+  "false_property_controls": 10,
+  "semantic_mutation_controls": [
+    {
+      "mutation": "bias",
+      "status": "REJECTED_AS_REQUIRED",
+      "obligation": "idle"
+    },
+    {
+      "mutation": "fast_class",
+      "status": "REJECTED_AS_REQUIRED",
+      "obligation": "fast6"
+    },
+    {
+      "mutation": "residual_class",
+      "status": "REJECTED_AS_REQUIRED",
+      "obligation": "residual6"
+    },
+    {
+      "mutation": "weight",
+      "status": "REJECTED_AS_REQUIRED",
+      "obligation": "fast2"
+    }
+  ],
+  "math_composition": "UNSAT: split-digit identity, no overflow at decision, both certificate thresholds sound",
+  "legacy_attempts": "Undefined-state initial attempt and attempt omitting -set-assumes NOT used. Numeric_monolithic and direct bitvector equality timeouts retained. Accepted proof uses defined arbitrary initial states and -set-assumes.",
+  "independent_review": "Recommended external review of proof composition; not foundry signoff",
+  "accepted_input_association": "PASS unbounded input-binding PDR: saved equals accepted in_features, correct starting state/index/bias",
+  "bitvector_digit_identity": "PASS all65536signed8 x,w: actual16bit helper high+low equals independent32bit product"
+}

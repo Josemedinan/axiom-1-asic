@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "top": "axiom_shared16",
+      "tag": "shared_range16_2197",
+      "rtl": "axiom_shared16.sv",
+      "rtl_sha256": "aeb3b1b6b6a33d498284d559d49ecc3633e909199c5c6d7e321d180d6af4c89d",
+      "cell_area_um2": 16853.699999999997,
+      "setup_slack_ns": 35.142670213015165,
+      "hold_slack_ns": 0.10817930191172638,
+      "routing_drc": 0,
+      "slew_violations_at_0_45ns": 8,
+      "cap_violations": 0,
+      "fanout_violations": 0,
+      "estimated_pJ_per_op": 241.1672041465625,
+      "duration_ns": 77600.0,
+      "vector_sha256": "87fd664cd6de407de952aa89377f73f35a2219bfbf5690893baa0d560a321550",
+      "certified": 252,
+      "fallback": 4,
+      "RTL_to_netlist_EQY": "PASS"
+    },
+    {
+      "top": "axiom_exact_pair16",
+      "tag": "exact_pair_range16_2197",
+      "rtl": "exact_pair16.sv",
+      "rtl_sha256": "c1b7ea9a34c93cea053568be8e9e3413f03207f744a304e1a048f2e8a607ae06",
+      "cell_area_um2": 21728.299999999996,
+      "setup_slack_ns": 35.29698588873189,
+      "hold_slack_ns": 0.11023210434231552,
+      "routing_drc": 0,
+      "slew_violations_at_0_45ns": 17,
+      "cap_violations": 0,
+      "fanout_violations": 0,
+      "estimated_pJ_per_op": 277.22474187,
+      "duration_ns": 76800.0,
+      "vector_sha256": "87fd664cd6de407de952aa89377f73f35a2219bfbf5690893baa0d560a321550",
+      "certified": 0,
+      "fallback": 256,
+      "RTL_to_netlist_EQY": "NOT_PROVED"
+    }
+  ],
+  "scope": "Paired width ablation, previously used pinout2197; NOT independent heldout validation. Both designs narrowed. Same .45ns repair constraints, clockECO and50ns clock. No GDS promotion from PnR screen alone.",
+  "TAPEOUT_READY": false,
+  "new_GDS_generated": true,
+  "shared16_protocol_PDR": "PASS",
+  "cell_area_reduction_pct": 22.43433678658707,
+  "energy_reduction_pct": 13.006608818611898,
+  "shared24_vs_exact16_energy_reduction_pct": 0.11629273036303234,
+  "measurement_scope": "Liberty+SPEF+SDF max-triplet GLS VCD, TT nominal50ns,256shared vectors; all modeled pins annotated; energy estimate, not silicon. Strict0.45ns failures retained; separate0.75ns integration audit required before using GDS."
+}

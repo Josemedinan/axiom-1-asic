@@ -1,0 +1,136 @@
+{
+  "scope": "Conditional static IR and average-DC segment screen only. NOT full IR/EM signoff; no transient/RMS/peak, no lifetime validation, no100Cqualification. Ratings annotated90C in installed PDK; activity current profile nominalTT25C.",
+  "PDK_techlef_sha256": "5de46c6f7c2cf82599b93d30a6459465f770f63c85b36182c672782219938519",
+  "total_power_W": 0.0007956031477,
+  "activity_all_pins_annotated": true,
+  "rows": [
+    {
+      "net": "VPWR",
+      "worst_instance_static_drop_V": 0.00011300000000002974,
+      "conservative_average_DC_screen": "PASS_UNDER_DECLARED_PROFILE",
+      "groups": [
+        {
+          "layer_or_cut": "met1",
+          "max_abs_current_A": 8.148e-06,
+          "minimum_geometry_DC_limit_A": 0.00039200000000000004,
+          "basis": "PDKminimum wire width, conservatively narrower than routed PG; rating mA/um",
+          "segments": 4049,
+          "utilization": 0.020785714285714286
+        },
+        {
+          "layer_or_cut": "via",
+          "max_abs_current_A": 7.791e-06,
+          "minimum_geometry_DC_limit_A": 0.00029,
+          "basis": "Conservative single-cut rating mA/via, no credit for arrays",
+          "segments": 160,
+          "utilization": 0.02686551724137931
+        },
+        {
+          "layer_or_cut": "via2",
+          "max_abs_current_A": 7.791e-06,
+          "minimum_geometry_DC_limit_A": 0.00047999999999999996,
+          "basis": "Conservative single-cut rating mA/via, no credit for arrays",
+          "segments": 160,
+          "utilization": 0.016231250000000003
+        },
+        {
+          "layer_or_cut": "via3",
+          "max_abs_current_A": 7.791e-06,
+          "minimum_geometry_DC_limit_A": 0.00047999999999999996,
+          "basis": "Conservative single-cut rating mA/via, no credit for arrays",
+          "segments": 160,
+          "utilization": 0.016231250000000003
+        },
+        {
+          "layer_or_cut": "met4",
+          "max_abs_current_A": 2.645e-05,
+          "minimum_geometry_DC_limit_A": 0.00204,
+          "basis": "PDKminimum wire width, conservatively narrower than routed PG; rating mA/um",
+          "segments": 156,
+          "utilization": 0.012965686274509803
+        },
+        {
+          "layer_or_cut": "via4",
+          "max_abs_current_A": 4.494e-05,
+          "minimum_geometry_DC_limit_A": 0.00249,
+          "basis": "Conservative single-cut rating mA/via, no credit for arrays",
+          "segments": 16,
+          "utilization": 0.018048192771084336
+        },
+        {
+          "layer_or_cut": "met5",
+          "max_abs_current_A": 7.884e-05,
+          "minimum_geometry_DC_limit_A": 0.016272000000000002,
+          "basis": "PDKminimum wire width, conservatively narrower than routed PG; rating mA/um",
+          "segments": 88,
+          "utilization": 0.004845132743362831
+        }
+      ]
+    },
+    {
+      "net": "VGND",
+      "worst_instance_static_drop_V": 0.000112,
+      "conservative_average_DC_screen": "PASS_UNDER_DECLARED_PROFILE",
+      "groups": [
+        {
+          "layer_or_cut": "met1",
+          "max_abs_current_A": 5.392e-06,
+          "minimum_geometry_DC_limit_A": 0.00039200000000000004,
+          "basis": "PDKminimum wire width, conservatively narrower than routed PG; rating mA/um",
+          "segments": 4110,
+          "utilization": 0.013755102040816326
+        },
+        {
+          "layer_or_cut": "via",
+          "max_abs_current_A": 6.846e-06,
+          "minimum_geometry_DC_limit_A": 0.00029,
+          "basis": "Conservative single-cut rating mA/via, no credit for arrays",
+          "segments": 164,
+          "utilization": 0.023606896551724137
+        },
+        {
+          "layer_or_cut": "via2",
+          "max_abs_current_A": 6.846e-06,
+          "minimum_geometry_DC_limit_A": 0.00047999999999999996,
+          "basis": "Conservative single-cut rating mA/via, no credit for arrays",
+          "segments": 164,
+          "utilization": 0.014262500000000001
+        },
+        {
+          "layer_or_cut": "via3",
+          "max_abs_current_A": 6.846e-06,
+          "minimum_geometry_DC_limit_A": 0.00047999999999999996,
+          "basis": "Conservative single-cut rating mA/via, no credit for arrays",
+          "segments": 164,
+          "utilization": 0.014262500000000001
+        },
+        {
+          "layer_or_cut": "met4",
+          "max_abs_current_A": 2.526e-05,
+          "minimum_geometry_DC_limit_A": 0.00204,
+          "basis": "PDKminimum wire width, conservatively narrower than routed PG; rating mA/um",
+          "segments": 160,
+          "utilization": 0.01238235294117647
+        },
+        {
+          "layer_or_cut": "via4",
+          "max_abs_current_A": 4.224e-05,
+          "minimum_geometry_DC_limit_A": 0.00249,
+          "basis": "Conservative single-cut rating mA/via, no credit for arrays",
+          "segments": 16,
+          "utilization": 0.016963855421686748
+        },
+        {
+          "layer_or_cut": "met5",
+          "max_abs_current_A": 7.782e-05,
+          "minimum_geometry_DC_limit_A": 0.016272000000000002,
+          "basis": "PDKminimum wire width, conservatively narrower than routed PG; rating mA/um",
+          "segments": 88,
+          "utilization": 0.00478244837758112
+        }
+      ]
+    }
+  ],
+  "boundary_contract": "boundary_contract.json",
+  "TAPEOUT_READY": false
+}

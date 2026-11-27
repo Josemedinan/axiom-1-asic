@@ -1,6 +1,8 @@
 # AXIOM-1
 ### Verified adaptive integer inference · SystemVerilog to SKY130HD GDSII
 
+[![RTL and snapshot checks](https://github.com/Josemedinan/axiom-1-asic/actions/workflows/check.yml/badge.svg)](https://github.com/Josemedinan/axiom-1-asic/actions/workflows/check.yml)
+
 AXIOM-1 is a fixed-model inference macro that certifies a reduced-precision decision when an integer error interval excludes the classification threshold. Otherwise, the same arithmetic lanes complete the exact residual. This repository is **independent of PMUT-EDGE**.
 
 **Status: macro prepared for integration under a declared contract. TAPEOUT_READY=NO.** Local physical checks pass; receiver-chip integration and fabrication acceptance remain pending. No fabricated device or clinical validity is claimed.
@@ -39,6 +41,17 @@ For **one paired physical condition and 256 shared test vectors**, shared16 uses
 
 Energy uses activity-annotated gate simulation, Liberty and extracted SPEF, not silicon measurements. Forced fallback raises the candidate estimate to **415.202 pJ/op**. Static IR/DC screening is conditional on explicit ideal source contacts and two TT activity profiles; it does not close transient, RMS/peak, package or lifetime signoff.
 
+## What the comparison shows
+
+| Same-flow comparison | AXIOM shared16 | Exact two-MAC INT8 |
+|---|---:|---:|
+| Estimated energy / operation | 241.167 pJ | 277.225 pJ |
+| Cell area, excluding filler/decap | 16,853.7 µm² | 21,728.3 µm² |
+| Duration of the 256-operation batch | 77,600 ns | 76,800 ns |
+| Physical die footprint | 57,600 µm² | 57,600 µm² |
+
+The demonstrated tradeoff is less cell area and workload-dependent energy at slightly lower throughput. A smaller cell-area count does not mean that the delivered die footprint was reduced.
+
 ## Architecture
 
 ```mermaid
@@ -57,6 +70,18 @@ With `x=16h+l`, compute `H=b+16Σhw`. The exact score lies in `[H−1695,H+600]`
 The fixed reference is `b+Σxw>=0`, weights `[-112,16,11,7,-1,1,0,5]`, bias `−2131`. A certificate guarantees agreement with this integer reference under the formal assumptions, not agreement with clinical labels or immunity to physical faults.
 
 Certified/adaptive inference and digit reuse have prior art. Optimal global confidence thresholds for the same approximation give the same coverage here; no novelty or patentability is claimed. Earlier 24-bit savings nearly disappear against the narrower exact baseline, so the reported comparison narrows **both** designs.
+
+## Repository guide
+
+| Directory | Contents |
+|---|---|
+| `rtl/` | Synthesizable fixed-model SystemVerilog |
+| `physical/` | Actual GDSII and integration LEF |
+| `constraints/` | The declared 0.75 ns / 50 ns SDC |
+| `assets/` | GDS rendering, derived physical views and result chart |
+| `results/` | Concise machine-readable evidence and limitations |
+| `tests/` | Independent-reference RTL smoke test |
+| `docs/` | Verification scope and integration requirements |
 
 ## Public checks
 
